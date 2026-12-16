@@ -298,7 +298,9 @@ export function apply(ctx) {
         const recallHint = /还记得|记不记得|上次|以前|上回|之前那|曾经/.test(text)
           ? '\n（提醒：这句话在问过去。先用 memory_recall 查归档再回答；查不到就说查不到，不许凭印象编。）'
           : ''
-        const content = [{ type: 'text', text: `【QQ 私聊】主人说：${text}${recallHint}` }]
+        // 2026-11-22：主人两次抓到我「QQ 问、Web 答」。写成硬提醒挂在入口，别再靠记性。
+        const channelHint = ''
+        const content = [{ type: 'text', text: `【QQ 私聊】主人说：${text}${recallHint}${channelHint}` }]
         clearGuestWindow()
         try {
           // 2026-10-31 三次踩坑：
